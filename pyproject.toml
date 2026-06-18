@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sudoker"
+version = "0.0.1"
+description = "The application for solving mini sudoku on LinkedIn"
+authors = [
+    { name = "Dmitriy Starkov", email = "dmitriy.starkov@outlook.com" }
+]
+
+dependencies = [
+    "pyautogui",
+    "opencv-python",
+    "numpy",
+    "pytesseract"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sudoker*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = ["--import-mode=importlib"]
+testpaths = ["tests"]
